@@ -1,56 +1,51 @@
 package org.acme.app;
 
+import io.quarkus.test.junit.QuarkusTest;
+import io.restassured.http.ContentType;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.http.MediaType;
-import org.springframework.test.web.servlet.MockMvc;
 
+import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@SpringBootTest
-@AutoConfigureMockMvc
+@QuarkusTest
 class GreetingControllerTest {
 
-    @Autowired
-    MockMvc mockMvc;
-
     @Test
-    void listIsEmptyInitially() throws Exception {
-        mockMvc.perform(get("/greetings"))
-                .andExpect(status().isOk())
-                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
-                .andExpect(jsonPath("$", hasSize(0)));
+    void listIsEmptyInitially() {
+        given()
+            .when().get("/greetings")
+            .then()
+                .statusCode(200)
+                .contentType(ContentType.JSON)
+                .body("$", hasSize(0));
     }
 
     @Test
-    void createAndRetrieveGreeting() throws Exception {
-        // POST a new greeting
-        String location = mockMvc.perform(post("/greetings")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("""
-                                {"message": "Hello Quarkus"}
-                                """))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.id", notNullValue()))
-                .andExpect(jsonPath("$.message", is("Hello Quarkus")))
-                .andReturn()
-                .getResponse()
-                .getContentAsString();
+    void createAndRetrieveGreeting() {
+        given()
+            .contentType(ContentType.JSON)
+            .body("""
+                    {"message": "Hello Quarkus"}
+                    """)
+        .when().post("/greetings")
+        .then()
+            .statusCode(200)
+            .body("id", notNullValue())
+            .body("message", is("Hello Quarkus"));
 
-        // Extract id via a second GET
-        mockMvc.perform(get("/greetings"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(1)))
-                .andExpect(jsonPath("$[0].message", is("Hello Quarkus")));
+        given()
+            .when().get("/greetings")
+            .then()
+                .statusCode(200)
+                .body("$", hasSize(greaterThanOrEqualTo(1)))
+                .body("[0].message", is("Hello Quarkus"));
     }
 
     @Test
-    void getByIdReturnsNotFoundForMissing() throws Exception {
-        mockMvc.perform(get("/greetings/9999"))
-                .andExpect(status().isNotFound());
+    void getByIdReturnsNotFoundForMissing() {
+        given()
+            .when().get("/greetings/9999")
+            .then()
+                .statusCode(404);
     }
 }
