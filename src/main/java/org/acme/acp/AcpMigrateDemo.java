@@ -1,19 +1,19 @@
 package org.acme.acp;
 
-import io.quarkiverse.agentclientprotocol.sdk.client.AcpClient;
-import io.quarkiverse.agentclientprotocol.sdk.client.AcpSyncClient;
-import io.quarkiverse.agentclientprotocol.sdk.client.transport.AgentParameters;
-import io.quarkiverse.agentclientprotocol.sdk.client.transport.StdioAcpClientTransport;
-import io.quarkiverse.agentclientprotocol.sdk.spec.schema.v1.ContentChunk;
-import io.quarkiverse.agentclientprotocol.sdk.spec.schema.v1.InitializeResponse;
-import io.quarkiverse.agentclientprotocol.sdk.spec.schema.v1.NewSessionRequest;
-import io.quarkiverse.agentclientprotocol.sdk.spec.schema.v1.NewSessionResponse;
-import io.quarkiverse.agentclientprotocol.sdk.spec.schema.v1.PromptRequest;
-import io.quarkiverse.agentclientprotocol.sdk.spec.schema.v1.PromptResponse;
-import io.quarkiverse.agentclientprotocol.sdk.spec.schema.v1.RequestPermissionRequest;
-import io.quarkiverse.agentclientprotocol.sdk.spec.schema.v1.RequestPermissionResponse;
-import io.quarkiverse.agentclientprotocol.sdk.spec.schema.v1.SessionNotification;
-import io.quarkiverse.agentclientprotocol.sdk.spec.schema.v1.TextContent;
+import io.smallrye.agentclientprotocol.sdk.client.AcpClient;
+import io.smallrye.agentclientprotocol.sdk.client.AcpSyncClient;
+import io.smallrye.agentclientprotocol.sdk.client.transport.AgentParameters;
+import io.smallrye.agentclientprotocol.sdk.client.transport.StdioAcpClientTransport;
+import io.smallrye.agentclientprotocol.sdk.spec.schema.v1.ContentChunk;
+import io.smallrye.agentclientprotocol.sdk.spec.schema.v1.InitializeResponse;
+import io.smallrye.agentclientprotocol.sdk.spec.schema.v1.NewSessionRequest;
+import io.smallrye.agentclientprotocol.sdk.spec.schema.v1.NewSessionResponse;
+import io.smallrye.agentclientprotocol.sdk.spec.schema.v1.PromptRequest;
+import io.smallrye.agentclientprotocol.sdk.spec.schema.v1.PromptResponse;
+import io.smallrye.agentclientprotocol.sdk.spec.schema.v1.RequestPermissionRequest;
+import io.smallrye.agentclientprotocol.sdk.spec.schema.v1.RequestPermissionResponse;
+import io.smallrye.agentclientprotocol.sdk.spec.schema.v1.SessionNotification;
+import io.smallrye.agentclientprotocol.sdk.spec.schema.v1.TextContent;
 
 import java.nio.file.Path;
 import java.util.List;

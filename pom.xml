@@ -7,7 +7,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.4.5</version>
+        <version>4.1.1</version>
     </parent>
 
     <groupId>org.acme</groupId>
@@ -16,8 +16,7 @@
 
     <properties>
         <java.version>21</java.version>
-        <!-- Build acp-java-client locally first: git clone https://github.com/snowdrop/acp-java-client && mvn install -DskipTests -->
-        <acp.version>0.1.0-SNAPSHOT</acp.version>
+        <acp.version>0.1.0</acp.version>
     </properties>
 
     <dependencies>
@@ -38,13 +37,13 @@
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-test</artifactId>
+            <artifactId>spring-boot-starter-webmvc-test</artifactId>
             <scope>test</scope>
         </dependency>
 
-        <!-- ACP client library (requires local build of snowdrop/acp-java-client) -->
+        <!-- ACP client library -->
         <dependency>
-            <groupId>io.quarkiverse.ai</groupId>
+            <groupId>io.smallrye.ai</groupId>
             <artifactId>acp-java-core</artifactId>
             <version>${acp.version}</version>
         </dependency>
